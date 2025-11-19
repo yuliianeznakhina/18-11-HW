@@ -106,33 +106,55 @@ istream& operator>>(istream& is, Animal& obj)
 
 	string a;
 	double b;
+	int c;
 	cout << "Enter type: ";
 	is >> a;
 	obj.SetType(a);
 	cout << "Enter weight: ";
 	is >> b;
 	obj.SetWeight(b);
-	cout << "Enter weight: ";
+	cout << "Enter length: ";
 	is >> b;
-	obj.SetWeight(b);
+	obj.SetLength(b);
+	cout << "Enter population: ";
+	is >> c;
+	obj.SetPopulation(c);
+	cout << "Enter age: ";
+	is >> c;
+	obj.SetAge(c);
 	
 	return is;
 }
 
-ostream& operator<<(ostream& os, MyVector& obj)
+ostream& operator<<(ostream& os, Animal& obj)
 {
-	for (int i = 0; i < obj.GetSize(); i++)
-	{
-		os << obj[i] << "\t";
-	}
+	os << obj.GetType() << obj.GetWeight() << obj.GetLength() << obj.GetPopulation() << obj.GetAge();
 	return os;
 }
 
 
 int main()
 {
-	Elephant("African forest elephant", 2.2, 2.16, 30000, 12, 2, "Africa");
-	Penguin("Emperor penguin", 2.2, 2.16, 30000, 12, "Black, white, yellow"," Antarctica");
-	Parrot("New Zealand parrot", 2.2, 2.16, 30000, 12, "Green", true);
-	Shark("Grey reef shark", 2.2, 2.16, 30000, 12, 18000);
+	Animal* animal = nullptr;
+
+	int choice = 0;
+	cout << "1 - Elephant\n2 - Penguin\n3 - Parrot\n4 - Shark\nPlease choose: ";
+	cin >> choice;
+
+	switch (choice)
+	{
+	case 1:
+		animal = new Elephant("African forest elephant", 2.2, 2.16, 30000, 12, 2, "Africa");
+	case 2:
+		animal = new Penguin("Emperor penguin", 2.2, 2.16, 30000, 12, "Black, white, yellow", "Antarctica");
+	case 3:
+		animal = new Parrot("New Zealand parrot", 2.2, 2.16, 30000, 12, "Green", true);
+	case 4:
+		animal = new Shark("Grey reef shark", 2.2, 2.16, 30000, 12, 18000);
+	default:
+		break;
+	}
+	animal->Eat();
+	animal->Move();
+	
 }
